@@ -12,10 +12,11 @@
 <meta property="og:description" content="As camadas públicas de um terreno em SP num só lugar, com mapas prontos e fonte registrada. Entre na lista.">
 <meta property="og:image" content="https://envrisk.com.br/locus/img/og-locus.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..800&display=swap">
+
 <style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/inter-var.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-500.woff2") format("woff2")}
 /* Layout: one narrow column (mobile-first) that widens to a 2-col hero on desktop; navy ground, orange rule + mono kickers like the EnvRisk posts. Single dark brand look by choice. */
 :root{
   --navy:#0F2135; --navy-2:#132a42; --navy-3:#1a3552; --line:#2a4561;
@@ -128,6 +129,28 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;
 .done h3{color:var(--green)}
 .done p{color:var(--muted)}
 
+/* relatorio */
+.report-grid{display:grid;gap:36px}
+.report-grid > *{min-width:0}
+.report-copy{display:flex;flex-direction:column;gap:18px}
+.report-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.report-list li{display:flex;flex-direction:column;gap:2px;padding-block:12px;border-bottom:1px solid var(--line)}
+.report-list b{font-weight:600}
+.report-list span{color:var(--muted);font-size:.95rem}
+.report-sheet{margin:0;position:relative}
+.report-sheet img{background:#fff;border-radius:3px;box-shadow:0 30px 60px -18px rgba(0,0,0,.65);transform:rotate(1.2deg)}
+.report-sheet .stamp{position:absolute;right:-6px;bottom:64px;background:var(--orange);color:var(--orange-ink);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;padding:7px 12px;border-radius:3px;transform:rotate(-2deg)}
+@media (min-width:760px){.report-grid{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
+/* privacidade */
+.privacy{border-top:1px solid var(--line)}
+.privacy h2{font-size:clamp(1.4rem,4.6vw,2rem)}
+.privacy-grid{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.privacy-grid div{display:flex;flex-direction:column;gap:4px;padding-block:16px;border-bottom:1px solid var(--line);min-width:0}
+.privacy-grid h3{font-size:1rem}
+.privacy-grid p{color:var(--muted);font-size:.95rem;max-width:60ch}
+.privacy-grid a{word-break:break-word}
+.consent a{color:var(--orange)}
+@media (min-width:760px){.privacy-grid{grid-template-columns:repeat(2,1fr);column-gap:40px}.privacy-grid div:last-child{grid-column:1/-1}}
 /* disclaimer + footer */
 .disclaimer{padding-block:40px}
 .disclaimer p{color:var(--muted);max-width:68ch;font-size:.95rem}
@@ -172,7 +195,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
       </div>
       <div class="hero-media">
         <img src="img/locus-tela-app.webp" alt="Tela do EnvRisk Locus: imóvel rural com camadas de APP, vegetação nativa, desmatamento PRODES e hidrografia sobre imagem de satélite" width="1377" height="687">
-        <span class="stamp">5 camadas · 45 feições</span>
+        <span class="stamp">49 camadas · +5 milhões de feições</span>
       </div>
     </div>
   </section>
@@ -235,7 +258,30 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section class="pain" id="relatorio">
+    <div class="wrap report-grid">
+      <div class="report-copy">
+        <hr class="rule">
+        <p class="kicker">Relatório de Triagem Territorial</p>
+        <h2>Da consulta ao relatório, no mesmo lugar.</h2>
+        <p class="lead">Ao fim da análise, o Locus gera um relatório em PDF com o que foi encontrado na área e de onde veio cada informação.</p>
+        <ul class="report-list">
+          <li><b>Protocolo e data de emissão</b><span>Cada relatório tem número próprio para você citar e arquivar.</span></li>
+          <li><b>Fontes com data de sincronização</b><span>Órgão de origem e período de cada camada, com anexo das camadas consultadas.</span></li>
+          <li><b>Município e coordenadas de referência</b><span>Com código IBGE e malha municipal citada.</span></li>
+          <li><b>Mapas de situação por família de camadas</b><span>Prontos para entrar no seu laudo ou parecer.</span></li>
+          <li><b>Natureza do documento declarada</b><span>Triagem informativa. Não é certidão e não substitui a análise do profissional habilitado.</span></li>
+        </ul>
+      </div>
+      <figure class="report-sheet">
+        <img src="img/locus-relatorio-p1.webp" alt="Primeira página do Relatório de Triagem Territorial do EnvRisk Locus: protocolo, município, achados, fontes consultadas e mapa de localização" width="1100" height="1404" loading="lazy">
+        <span class="stamp">Relatório em PDF</span>
+        <figcaption class="cap" style="margin-top:18px">Primeira página de um relatório real · exemplo em área pública (Parque Ibirapuera)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <p class="kicker">Para quem analisa terrenos em SP</p>
       <div class="who-list">
@@ -315,7 +361,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
           <div class="hp" aria-hidden="true">
             <label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off">
           </div>
-          <label class="consent"><input type="checkbox" id="f-consent" name="consentimento" required><span>Autorizo a EnvRisk a me contatar sobre o Locus. Posso sair da lista quando quiser.</span></label>
+          <label class="consent"><input type="checkbox" id="f-consent" name="consentimento" required><span>Autorizo a EnvRisk a usar estes dados para me avisar sobre o Locus. Posso sair da lista quando quiser. <a href="#privacidade">Como tratamos seus dados</a></span></label>
           <button class="cta" type="submit" id="f-submit">Entrar na lista</button>
           <p class="status" id="f-status" role="status" aria-live="polite"></p>
         </form>
@@ -324,6 +370,22 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
           <h3>Você está na lista do Locus.</h3>
           <p>Vamos avisar por e-mail quando o teste gratuito abrir. Até lá, a EnvRisk publica conteúdo sobre bases públicas no LinkedIn e no Instagram @locus.envrisk.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacidade">
+    <div class="wrap">
+      <p class="kicker">Privacidade · LGPD</p>
+      <h2 style="margin-top:12px">Como tratamos seus dados</h2>
+      <div class="privacy-grid">
+        <div><h3>Quem é o controlador</h3><p>R G SOLUTIONS LTDA (EnvRisk), CNPJ 66.812.723/0001-01, Rua Quinze de Novembro, 212, sala D 1, Centro, São Paulo/SP, CEP 01013-915. Contato geral: contato@envrisk.com.br.</p></div>
+        <div><h3>O que coletamos</h3><p>Só o que você preenche no formulário: nome, e-mail, WhatsApp (se informar), área, empresa (se informar), principal uso e região. Junto vai a origem da visita (o link de campanha que você usou, como Instagram ou LinkedIn) e a data do envio.</p></div>
+        <div><h3>Para que usamos</h3><p>Para avisar sobre o lançamento e o teste gratuito do Locus e para entender quais áreas e usos têm mais interesse. A base legal é o seu consentimento (LGPD, art. 7º, I).</p></div>
+        <div><h3>Onde ficam guardados</h3><p>Numa planilha privada da EnvRisk no Google Drive, com acesso restrito à equipe responsável e protegida por login. O envio do formulário é feito por conexão criptografada (HTTPS). O Google atua só como provedor de armazenamento.</p></div>
+        <div><h3>Não compartilhamos</h3><p>Seus dados não são vendidos, alugados nem repassados a terceiros. Usamos apenas para os fins descritos aqui.</p></div>
+        <div><h3>Sem cookies de rastreamento</h3><p>Esta página não usa cookies, ferramentas de métricas nem pixels de anúncio, e as fontes são servidas pelo próprio site. A origem da campanha fica guardada só na aba do seu navegador até o envio. Como em qualquer site, o servidor de hospedagem pode registrar dados técnicos de acesso, como o IP, por segurança.</p></div>
+        <div><h3>Seus direitos</h3><p>Você pode pedir acesso, correção ou exclusão dos seus dados, ou sair da lista, a qualquer momento, pelo e-mail <a href="mailto:privacidade@envrisk.com.br">privacidade@envrisk.com.br</a>. Os dados ficam guardados enquanto existir a lista de interesse do Locus e são apagados quando você pedir.</p></div>
       </div>
     </div>
   </section>
@@ -338,7 +400,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
 <footer>
   <div class="wrap">
     <img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113">
-    <p>Conteúdo orientativo · envrisk.com.br</p>
+    <p>R G Solutions Ltda (EnvRisk) · CNPJ 66.812.723/0001-01 · <a href="#privacidade" style="color:inherit">Privacidade</a> · envrisk.com.br</p>
   </div>
 </footer>
 
