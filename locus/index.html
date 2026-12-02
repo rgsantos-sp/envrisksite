@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EnvRisk Locus</title>
+<meta name="description" content="EnvRisk Locus: as camadas públicas de um terreno em São Paulo num só lugar, com mapas prontos e fonte registrada. Entre na lista e teste grátis no lançamento.">
+<link rel="canonical" href="https://envrisk.com.br/locus/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://envrisk.com.br/locus/">
+<meta property="og:title" content="EnvRisk Locus · Teste grátis no lançamento">
+<meta property="og:description" content="As camadas públicas de um terreno em SP num só lugar, com mapas prontos e fonte registrada. Entre na lista.">
+<meta property="og:image" content="https://envrisk.com.br/locus/img/og-locus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..800&display=swap">
+<style>
+/* Layout: one narrow column (mobile-first) that widens to a 2-col hero on desktop; navy ground, orange rule + mono kickers like the EnvRisk posts. Single dark brand look by choice. */
+:root{
+  --navy:#0F2135; --navy-2:#132a42; --navy-3:#1a3552; --line:#2a4561;
+  --fg:#EEF3F8; --muted:#A9B8C8; --dim:#7F93A8;
+  --orange:#E8A33D; --orange-ink:#1b1206; --green:#3FBF6A; --teal:#1F6B5D;
+  --err:#FF8A7A;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--navy);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin:0}
+.rule{width:56px;height:4px;background:var(--orange);border:0;margin:0 0 20px}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,8.5vw,4.2rem);line-height:1.02;font-weight:800}
+h2{font-size:clamp(1.7rem,5.6vw,2.6rem);line-height:1.08;font-weight:800}
+h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(1.05rem,3.8vw,1.3rem);color:var(--muted);max-width:40ch}
+.lead strong{color:var(--fg);font-weight:600}
+a{color:var(--orange)}
+img{display:block;max-width:100%;height:auto}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;border-bottom:1px solid var(--line)}
+.top img{height:30px;width:auto}
+.top .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:2px;white-space:nowrap}
+.top .tag b{color:var(--orange);font-weight:500}
+
+/* hero */
+.hero{padding-block:40px 32px}
+.hero-grid{display:grid;gap:32px}
+.hero-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
+.hero h1 .accent{color:var(--orange)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:var(--orange-ink);font-weight:700;font-size:1.05rem;text-decoration:none;padding:16px 22px;border-radius:4px;border:0;cursor:pointer;font-family:var(--sans);width:100%;max-width:420px;transition:transform .15s ease,background .15s ease}
+.cta:hover{background:#f0b252}
+.cta:active{transform:translateY(1px)}
+.cta:focus-visible,.field input:focus-visible,.field select:focus-visible,.chip-opt input:focus-visible+span,.consent input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.cta-note{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim)}
+.hero-media{min-width:0;position:relative}
+.hero-media img{border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.hero-media .stamp{position:absolute;right:10px;bottom:-14px;background:var(--orange);color:var(--orange-ink);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;padding:7px 12px;border-radius:3px;transform:rotate(-2deg)}
+
+/* pain */
+.pain{background:var(--navy-2);border-block:1px solid var(--line)}
+.split{display:grid;gap:28px}
+.split > *{min-width:0}
+.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sources span{font-family:var(--mono);font-size:13px;color:var(--fg);border:1px solid var(--line);background:var(--navy);padding:7px 10px;border-radius:2px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;color:var(--muted)}
+.steps li s{color:var(--muted);text-decoration-color:var(--orange);text-decoration-thickness:2px}
+.steps li .n{font-family:var(--mono);font-size:12px;color:var(--orange)}
+.callout{border-left:3px solid var(--orange);padding:4px 0 4px 16px;color:var(--fg);font-size:1.08rem;max-width:44ch}
+.desk img{border-radius:6px}
+.cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+
+/* benefits */
+.benefits{display:grid;gap:24px;margin-top:32px}
+.benefit{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.benefit .kicker{font-size:11px}
+.benefit p{color:var(--muted)}
+.shots{display:grid;gap:16px;margin-top:36px}
+.shots figure{margin:0;min-width:0}
+.shots .app img{border-radius:6px;border:1px solid var(--line)}
+.shots .sheet img{border-radius:4px}
+
+/* who */
+.who-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.who-list span{background:var(--navy-3);border-radius:999px;padding:8px 14px;font-size:.95rem}
+.uses{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.uses div{display:grid;grid-template-columns:1fr;gap:2px;padding-block:14px;border-bottom:1px solid var(--line)}
+.uses b{font-weight:600}
+.uses span{color:var(--muted);font-size:.95rem}
+
+/* form */
+.signup{background:var(--navy-2);border-top:1px solid var(--line)}
+.form-grid{display:grid;gap:32px}
+.form-grid > *{min-width:0}
+.offer{display:flex;flex-direction:column;gap:16px}
+.offer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.offer li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+form{display:flex;flex-direction:column;gap:16px;background:var(--navy);border:1px solid var(--line);border-radius:6px;padding:20px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.legend{font-size:.9rem;font-weight:600}
+.field label small,.legend small{font-weight:400;color:var(--dim)}
+.field input,.field select{font:inherit;font-size:16px;color:var(--fg);background:var(--navy-2);border:1px solid var(--line);border-radius:4px;padding:13px 12px;width:100%;min-width:0}
+.field input::placeholder{color:var(--dim)}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.field[data-invalid] input,.field[data-invalid] select{border-color:var(--err)}
+.err{color:var(--err);font-size:.85rem}
+.row2{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-opt{position:relative}
+.chip-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip-opt span{display:inline-block;border:1px solid var(--line);background:var(--navy-2);border-radius:999px;padding:9px 14px;font-size:.92rem;color:var(--muted);transition:all .12s}
+.chip-opt input:checked+span{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:600}
+.consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:.88rem;color:var(--muted)}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--orange)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{font-size:.92rem;color:var(--muted)}
+.done{display:flex;flex-direction:column;gap:12px;background:var(--navy);border:1px solid var(--green);border-radius:6px;padding:24px}
+.done h3{color:var(--green)}
+.done p{color:var(--muted)}
+
+/* disclaimer + footer */
+.disclaimer{padding-block:40px}
+.disclaimer p{color:var(--muted);max-width:68ch;font-size:.95rem}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-block:28px}
+footer img{height:28px;width:auto}
+footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+@media (min-width:760px){
+  section{padding-block:88px}
+  .hero{padding-block:64px 56px}
+  .hero-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px}
+  .split{grid-template-columns:1fr 1.1fr;align-items:center;gap:48px}
+  .benefits{grid-template-columns:repeat(3,1fr)}
+  .shots{grid-template-columns:1.25fr 1fr;align-items:center;gap:28px}
+  .uses{grid-template-columns:repeat(2,1fr);column-gap:32px}
+  .form-grid{grid-template-columns:.9fr 1.1fr;align-items:start;gap:56px}
+  .row2{grid-template-columns:1fr 1fr}
+  form{padding:28px}
+  .cta{width:auto}
+}
+</style>
+</head>
+<body>
+
+
+<header class="wrap top">
+  <img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113">
+  <span class="tag"><b>Locus</b> · pré-lançamento</span>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <hr class="rule">
+        <p class="kicker">EnvRisk Locus · Inteligência territorial SP</p>
+        <h1>Uma área. Sete plataformas. <span class="accent">Um só lugar.</span></h1>
+        <p class="lead">O Locus reúne as camadas públicas de um terreno em São Paulo e entrega <strong>mapas prontos, com fonte e data de consulta registradas</strong>, em poucos cliques.</p>
+        <a class="cta" href="#lista" id="cta-hero">Quero testar grátis no lançamento</a>
+        <p class="cta-note">Lista de interesse · sem compromisso · sem cartão</p>
+      </div>
+      <div class="hero-media">
+        <img src="img/locus-tela-app.webp" alt="Tela do EnvRisk Locus: imóvel rural com camadas de APP, vegetação nativa, desmatamento PRODES e hidrografia sobre imagem de satélite" width="1377" height="687">
+        <span class="stamp">5 camadas · 45 feições</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pain">
+    <div class="wrap split">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p class="kicker">Como é hoje</p>
+        <h2>Antes de orçar, você já abriu meia dúzia de sites do governo.</h2>
+        <div class="sources" aria-label="Bases públicas consultadas">
+          <span>SICAR</span><span>SIGEF</span><span>DataGEO</span><span>GeoSampa</span><span>CETESB</span><span>INPE</span>
+        </div>
+        <ol class="steps">
+          <li><span class="n">01</span><s>Achar a camada certa em cada plataforma</s></li>
+          <li><span class="n">02</span><s>Tirar print, recortar, colar no relatório</s></li>
+          <li><span class="n">03</span><s>Refazer o mapa no QGIS com legenda, escala e norte</s></li>
+          <li><span class="n">04</span><s>Anotar de onde veio e quando foi consultado</s></li>
+        </ol>
+        <p class="callout">Sem esse levantamento, orçar o serviço vira chute. Com ele, vai uma tarde de trabalho que ninguém paga.</p>
+      </div>
+      <figure class="desk" style="margin:0">
+        <img src="img/mesa-tres-telas.webp" alt="Ilustração de uma mesa com três monitores abertos em DataGEO, GeoSampa e SIGEF, prints soltos e um rascunho de relatório" width="1600" height="1053" loading="lazy">
+        <figcaption class="cap">Telas: DataGEO (SP) e GeoSampa (PMSP) · SIGEF: ilustração</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <p class="kicker">Com o Locus</p>
+      <h2 style="margin-top:12px;max-width:20ch">Bases organizadas. Mapas prontos.</h2>
+      <div class="benefits">
+        <div class="benefit">
+          <p class="kicker">Num só lugar</p>
+          <h3>As camadas da área numa consulta</h3>
+          <p>Marque o ponto ou a área e veja APP, vegetação nativa, CAR, desmatamento, hidrografia e autos de infração juntos.</p>
+        </div>
+        <div class="benefit">
+          <p class="kicker">Sem QGIS</p>
+          <h3>Mapa pronto para o relatório</h3>
+          <p>Layout com legenda, escala gráfica e norte. Você confere e anexa, sem montar o mapa do zero.</p>
+        </div>
+        <div class="benefit">
+          <p class="kicker">Rastreável</p>
+          <h3>Fonte e data de cada camada</h3>
+          <p>Cada informação traz o órgão de origem e a data da consulta, para você citar no laudo.</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure class="app">
+          <img src="img/locus-tela-autos.webp" alt="Tela do Locus listando autos de infração ambiental de 2022 a 2025, PRODES, CAR e hidrografia em uma área à beira de represa" width="1250" height="695" loading="lazy">
+          <figcaption class="cap">Tela do Locus · imagem anonimizada</figcaption>
+        </figure>
+        <figure class="sheet">
+          <img src="img/locus-folha-mapa.webp" alt="Folha de mapa de restrições ambientais gerada pelo Locus, com legenda, escala gráfica, norte e SIRGAS 2000" width="1145" height="750" loading="lazy">
+          <figcaption class="cap">Folha de mapa · SIRGAS 2000</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Para quem analisa terrenos em SP</p>
+      <div class="who-list">
+        <span>Consultorias ambientais</span><span>Engenharia</span><span>Arquitetura e urbanismo</span><span>Advocacia</span><span>Incorporadoras</span><span>Agro</span>
+      </div>
+      <div class="uses">
+        <div><b>Due diligence</b><span>Restrições ambientais e fundiárias antes da compra.</span></div>
+        <div><b>Licenciamento</b><span>O ponto de partida do diagnóstico, com fonte citável.</span></div>
+        <div><b>Compra de terreno</b><span>O que pesa sobre a área antes de fechar negócio.</span></div>
+        <div><b>Orçamento de serviços</b><span>Saber o tamanho do trabalho antes de dar o preço.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="lista">
+    <div class="wrap form-grid">
+      <div class="offer">
+        <hr class="rule">
+        <p class="kicker">Lista de interesse</p>
+        <h2>Teste o Locus grátis no lançamento.</h2>
+        <p class="lead">O Locus ainda não está aberto. Deixe seu contato e avisamos primeiro.</p>
+        <ul>
+          <li>Acesso de teste gratuito quando abrir</li>
+          <li>Prioridade para quem atua em São Paulo</li>
+          <li>Sua área de uso ajuda a definir as primeiras camadas</li>
+        </ul>
+      </div>
+
+      <div>
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" required maxlength="120" placeholder="Seu nome">
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="voce@empresa.com.br">
+          </div>
+          <div class="field">
+            <label for="f-whats">WhatsApp <small>(opcional)</small></label>
+            <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 90000-0000">
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-prof">Profissão ou área</label>
+              <select id="f-prof" name="profissao" required>
+                <option value="">Escolha</option>
+                <option>Consultoria ambiental</option>
+                <option>Engenharia</option>
+                <option>Arquitetura / urbanismo</option>
+                <option>Advocacia</option>
+                <option>Incorporação / imobiliário</option>
+                <option>Agro</option>
+                <option>Setor público</option>
+                <option>Outra</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-empresa">Empresa <small>(opcional)</small></label>
+              <input id="f-empresa" name="empresa" autocomplete="organization" maxlength="120" placeholder="Nome da empresa">
+            </div>
+          </div>
+          <fieldset class="field" id="f-uso-set">
+            <legend class="legend">Principal uso</legend>
+            <div class="chips">
+              <label class="chip-opt"><input type="radio" name="uso" value="Due diligence" id="u1"><span>Due diligence</span></label>
+              <label class="chip-opt"><input type="radio" name="uso" value="Licenciamento" id="u2"><span>Licenciamento</span></label>
+              <label class="chip-opt"><input type="radio" name="uso" value="Compra de terreno" id="u3"><span>Compra de terreno</span></label>
+              <label class="chip-opt"><input type="radio" name="uso" value="Orçamento de serviços" id="u4"><span>Orçamento de serviços</span></label>
+              <label class="chip-opt"><input type="radio" name="uso" value="Outro" id="u5"><span>Outro</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-regiao">Região ou município de atuação</label>
+            <input id="f-regiao" name="regiao" required maxlength="120" placeholder="Ex.: Campinas, Vale do Paraíba, capital">
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="consent"><input type="checkbox" id="f-consent" name="consentimento" required><span>Autorizo a EnvRisk a me contatar sobre o Locus. Posso sair da lista quando quiser.</span></label>
+          <button class="cta" type="submit" id="f-submit">Entrar na lista</button>
+          <p class="status" id="f-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="done" id="done" hidden>
+          <p class="kicker">Inscrição recebida</p>
+          <h3>Você está na lista do Locus.</h3>
+          <p>Vamos avisar por e-mail quando o teste gratuito abrir. Até lá, a EnvRisk publica conteúdo sobre bases públicas no LinkedIn e no Instagram @locus.envrisk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="disclaimer">
+    <div class="wrap">
+      <p><strong>Importante.</strong> O Locus organiza evidências de bases públicas oficiais. A interpretação técnica e jurídica de cada caso continua com o profissional responsável.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113">
+    <p>Conteúdo orientativo · envrisk.com.br</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Configuração =====
+   No site próprio (envrisk.com.br), cole em ENDPOINT a URL do Google Apps Script
+   (ver LEIA-ME.md). Vazio = guarda no banco do artifact (só pré-visualização). */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyRP1YdxtOcWE15VcZ7dCSl_uiQla483bMtf_As8YhlNi4ZyZgPW4HOjFYGQvWAIdQvBw/exec";
+
+(function(){
+  const form = document.getElementById('lead-form');
+  const statusEl = document.getElementById('f-status');
+  const submitBtn = document.getElementById('f-submit');
+
+  // UTM + origem (lidos da URL no site próprio)
+  const qs = new URLSearchParams(location.search);
+  const track = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{ const v=qs.get(k); if(v) track[k]=v.slice(0,120); });
+  try { const saved = JSON.parse(sessionStorage.getItem('locus_utm')||'{}'); for (const k in saved) if(!track[k]) track[k]=saved[k]; sessionStorage.setItem('locus_utm', JSON.stringify(track)); } catch(e){}
+  const referrer = (document.referrer||'').slice(0,200);
+
+  // máscara simples de WhatsApp
+  const w = document.getElementById('f-whats');
+  w.addEventListener('input', ()=>{
+    let d = w.value.replace(/\D/g,'').slice(0,11);
+    if (d.length>6) w.value = '('+d.slice(0,2)+') '+d.slice(2, d.length-4)+'-'+d.slice(-4);
+    else if (d.length>2) w.value = '('+d.slice(0,2)+') '+d.slice(2);
+    else w.value = d;
+  });
+
+  function setErr(id, msg){
+    const f = document.getElementById(id).closest('.field');
+    let e = f.querySelector('.err');
+    if (msg){ f.setAttribute('data-invalid',''); if(!e){ e=document.createElement('span'); e.className='err'; f.appendChild(e);} e.textContent=msg; }
+    else { f.removeAttribute('data-invalid'); if(e) e.remove(); }
+  }
+
+  function validate(d){
+    let ok = true, first = null;
+    const fail=(id,msg)=>{ setErr(id,msg); ok=false; if(!first) first=id; };
+    ['f-nome','f-email','f-whats','f-prof','f-regiao','u1'].forEach(id=>setErr(id,''));
+    if (d.nome.length<2) fail('f-nome','Escreva seu nome.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) fail('f-email','Confira o e-mail, ex.: voce@empresa.com.br.');
+    const wd = d.whatsapp.replace(/\D/g,''); if (wd && (wd.length<10)) fail('f-whats','Use DDD + número, ou deixe em branco.');
+    if (!d.profissao) fail('f-prof','Escolha sua área.');
+    if (!d.uso) fail('u1','Escolha o principal uso.');
+    if (d.regiao.length<2) fail('f-regiao','Diga onde você atua.');
+    if (!d.consentimento){ statusEl.textContent='Marque a autorização de contato para entrar na lista.'; ok=false; }
+    if (first) document.getElementById(first).focus();
+    return ok;
+  }
+
+  async function saveToArtifactDb(data){
+    if (!window.claude || !window.claude.use) return false;
+    const db = await window.claude.use('db');
+    if (!db) return false;
+    await db.collection('inscricoes').add(data);
+    return true;
+  }
+
+  form.addEventListener('submit', async (ev)=>{
+    ev.preventDefault();
+    statusEl.textContent='';
+    const fd = new FormData(form);
+    if (fd.get('site')) return; // robô
+    const d = {
+      nome: (fd.get('nome')||'').trim(), email: (fd.get('email')||'').trim().toLowerCase(),
+      whatsapp: (fd.get('whatsapp')||'').trim(), profissao: fd.get('profissao')||'',
+      empresa: (fd.get('empresa')||'').trim(), uso: fd.get('uso')||'',
+      regiao: (fd.get('regiao')||'').trim(), consentimento: !!fd.get('consentimento')
+    };
+    if (!validate(d)) return;
+    const record = Object.assign({}, d, track, { referrer, enviado_em: new Date().toISOString(), pagina: 'locus-lista' });
+    submitBtn.disabled = true; submitBtn.textContent = 'Enviando…';
+    try {
+      let saved = false;
+      if (ENDPOINT && ENDPOINT.startsWith("https://")) {
+        await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: new URLSearchParams(Object.entries(record).map(([k,v])=>[k,String(v)])) });
+        saved = true;
+      } else {
+        saved = await saveToArtifactDb(record);
+      }
+      if (!saved) throw new Error('sem destino');
+      form.hidden = true;
+      document.getElementById('done').hidden = false;
+      document.getElementById('lista').scrollIntoView({block:'start'});
+    } catch (e) {
+      statusEl.textContent = 'Não conseguimos registrar agora. Tente de novo em instantes.';
+      submitBtn.disabled = false; submitBtn.textContent = 'Entrar na lista';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
