@@ -51,6 +51,12 @@ img{display:block;max-width:100%;height:auto}
 .top img{height:30px;width:auto}
 .top .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:2px;white-space:nowrap}
 .top .tag b{color:var(--orange);font-weight:500}
+.top .brand{display:block;flex:none}
+.top-right{display:flex;align-items:center;gap:16px}
+.site-link{color:var(--fg);text-decoration:none;font-size:.92rem;font-weight:500;border-bottom:1px solid var(--orange);padding-bottom:2px;white-space:nowrap}
+.site-link:hover{color:var(--orange)}
+.site-link:focus-visible,.brand:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media (max-width:520px){.top .tag{display:none}}
 
 /* hero */
 .hero{padding-block:40px 32px}
@@ -64,7 +70,9 @@ img{display:block;max-width:100%;height:auto}
 .cta-note{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim)}
 .hero-media{min-width:0;position:relative}
 .hero-media img{border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.hero-media .stamp{position:absolute;right:10px;bottom:-14px;background:var(--orange);color:var(--orange-ink);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;padding:7px 12px;border-radius:3px;transform:rotate(-2deg)}
+.hm-frame{position:relative}
+.hero-media .cap{margin-top:28px}
+.hero-media .stamp{position:absolute;right:14px;bottom:-14px;background:var(--orange);color:var(--orange-ink);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;padding:7px 12px;border-radius:3px;transform:rotate(-2deg)}
 
 /* pain */
 .pain{background:var(--navy-2);border-block:1px solid var(--line)}
@@ -140,7 +148,18 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;
 .report-sheet{margin:0;position:relative}
 .report-sheet img{background:#fff;border-radius:3px;box-shadow:0 30px 60px -18px rgba(0,0,0,.65);transform:rotate(1.2deg)}
 .report-sheet .stamp{position:absolute;right:-6px;bottom:64px;background:var(--orange);color:var(--orange-ink);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;padding:7px 12px;border-radius:3px;transform:rotate(-2deg)}
-@media (min-width:760px){.report-grid{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
+@media (min-width:760px){.report-grid{grid-template-columns:.85fr 1.15fr;align-items:center;gap:56px}}
+/* zoom */
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.zoom-hint{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0;color:var(--fg)}
+dialog.lightbox::backdrop{background:rgba(5,12,22,.92)}
+.lightbox .lb-scroll{width:100%;height:100%;overflow:auto;display:block;padding:calc(64px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+.lightbox img{display:block;margin:0 auto;max-width:none;width:min(1600px,100%);height:auto;border-radius:4px;background:#fff;cursor:zoom-out}
+.lightbox img.full{width:auto;max-width:none}
+.lightbox .lb-close{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));background:var(--orange);color:var(--orange-ink);border:0;border-radius:4px;font:600 .95rem var(--sans);padding:10px 14px;cursor:pointer}
+.lightbox .lb-tip{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);max-width:calc(100% - 130px);line-height:1.4}
 /* privacidade */
 .privacy{border-top:1px solid var(--line)}
 .privacy h2{font-size:clamp(1.4rem,4.6vw,2rem)}
@@ -151,6 +170,13 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;
 .privacy-grid a{word-break:break-word}
 .consent a{color:var(--orange)}
 @media (min-width:760px){.privacy-grid{grid-template-columns:repeat(2,1fr);column-gap:40px}.privacy-grid div:last-child{grid-column:1/-1}}
+/* sobre */
+.about{border-top:1px solid var(--line);padding-block:40px}
+.about-row{display:flex;flex-direction:column;gap:16px}
+.about-row > div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.about-text{color:var(--muted);max-width:56ch}
+.site-link.big{font-size:1.05rem;align-self:flex-start;white-space:normal}
+@media (min-width:760px){.about-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:40px}.site-link.big{align-self:auto;white-space:nowrap}}
 /* disclaimer + footer */
 .disclaimer{padding-block:40px}
 .disclaimer p{color:var(--muted);max-width:68ch;font-size:.95rem}
@@ -162,10 +188,12 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
 @media (min-width:760px){
   section{padding-block:88px}
   .hero{padding-block:64px 56px}
-  .hero-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px}
-  .split{grid-template-columns:1fr 1.1fr;align-items:center;gap:48px}
+  .hero-grid{gap:56px}
+  .hero-copy{max-width:780px}
+  .split{grid-template-columns:1fr 1.35fr;align-items:center;gap:48px}
   .benefits{grid-template-columns:repeat(3,1fr)}
-  .shots{grid-template-columns:1.25fr 1fr;align-items:center;gap:28px}
+  .shots{gap:40px}
+  .shots .sheet{max-width:900px}
   .uses{grid-template-columns:repeat(2,1fr);column-gap:32px}
   .form-grid{grid-template-columns:.9fr 1.1fr;align-items:start;gap:56px}
   .row2{grid-template-columns:1fr 1fr}
@@ -178,8 +206,11 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
 
 
 <header class="wrap top">
-  <img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113">
-  <span class="tag"><b>Locus</b> · pré-lançamento</span>
+  <a href="https://envrisk.com.br/" class="brand" aria-label="Ir para o site da EnvRisk"><img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113"></a>
+  <div class="top-right">
+    <a class="site-link" href="https://envrisk.com.br/">Conheça a EnvRisk <span aria-hidden="true">↗</span></a>
+    <span class="tag"><b>Locus</b> · pré-lançamento</span>
+  </div>
 </header>
 
 <main>
@@ -193,9 +224,10 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
         <a class="cta" href="#lista" id="cta-hero">Quero testar grátis no lançamento</a>
         <p class="cta-note">Lista de interesse · sem compromisso · sem cartão</p>
       </div>
-      <div class="hero-media">
-        <img src="img/locus-tela-app.webp" alt="Tela do EnvRisk Locus: imóvel rural com camadas de APP, vegetação nativa, desmatamento PRODES e hidrografia sobre imagem de satélite" width="1377" height="687">
-        <span class="stamp">49 camadas · +5 milhões de feições</span>
+      <div class="hero-media"><div class="hm-frame">
+        <img class="zoomable" tabindex="0" role="button" src="img/locus-tela-app.webp" alt="Tela do EnvRisk Locus: imóvel rural com camadas de APP, vegetação nativa, desmatamento PRODES e hidrografia sobre imagem de satélite" width="1377" height="687">
+        <span class="stamp">49 camadas · +5 milhões de feições</span></div>
+        <p class="cap">Tela do Locus · imagem anonimizada · <span style="color:var(--orange)">toque para ampliar</span></p>
       </div>
     </div>
   </section>
@@ -217,8 +249,8 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
         <p class="callout">Sem esse levantamento, orçar o serviço vira chute. Com ele, vai uma tarde de trabalho que ninguém paga.</p>
       </div>
       <figure class="desk" style="margin:0">
-        <img src="img/mesa-tres-telas.webp" alt="Ilustração de uma mesa com três monitores abertos em DataGEO, GeoSampa e SIGEF, prints soltos e um rascunho de relatório" width="1600" height="1053" loading="lazy">
-        <figcaption class="cap">Telas: DataGEO (SP) e GeoSampa (PMSP) · SIGEF: ilustração</figcaption>
+        <img class="zoomable" tabindex="0" role="button" src="img/mesa-tres-telas.webp" alt="Ilustração de uma mesa com três monitores abertos em DataGEO, GeoSampa e SIGEF, prints soltos e um rascunho de relatório" width="1600" height="1053" loading="lazy">
+        <figcaption class="cap">Telas: DataGEO (SP) e GeoSampa (PMSP) · SIGEF: ilustração · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
       </figure>
     </div>
   </section>
@@ -247,12 +279,12 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
       </div>
       <div class="shots">
         <figure class="app">
-          <img src="img/locus-tela-autos.webp" alt="Tela do Locus listando autos de infração ambiental de 2022 a 2025, PRODES, CAR e hidrografia em uma área à beira de represa" width="1250" height="695" loading="lazy">
-          <figcaption class="cap">Tela do Locus · imagem anonimizada</figcaption>
+          <img class="zoomable" tabindex="0" role="button" src="img/locus-tela-autos.webp" alt="Tela do Locus listando autos de infração ambiental de 2022 a 2025, PRODES, CAR e hidrografia em uma área à beira de represa" width="1250" height="695" loading="lazy">
+          <figcaption class="cap">Tela do Locus · imagem anonimizada · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
         </figure>
         <figure class="sheet">
-          <img src="img/locus-folha-mapa.webp" alt="Folha de mapa de restrições ambientais gerada pelo Locus, com legenda, escala gráfica, norte e SIRGAS 2000" width="1145" height="750" loading="lazy">
-          <figcaption class="cap">Folha de mapa · SIRGAS 2000</figcaption>
+          <img class="zoomable" tabindex="0" role="button" src="img/locus-folha-mapa.webp" alt="Folha de mapa de restrições ambientais gerada pelo Locus, com legenda, escala gráfica, norte e SIRGAS 2000" width="1145" height="750" loading="lazy">
+          <figcaption class="cap">Folha de mapa · SIRGAS 2000 · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
         </figure>
       </div>
     </div>
@@ -274,9 +306,9 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
         </ul>
       </div>
       <figure class="report-sheet">
-        <img src="img/locus-relatorio-p1.webp" alt="Primeira página do Relatório de Triagem Territorial do EnvRisk Locus: protocolo, município, achados, fontes consultadas e mapa de localização" width="1100" height="1404" loading="lazy">
+        <img class="zoomable" tabindex="0" role="button" src="img/locus-relatorio-p1.webp" alt="Primeira página do Relatório de Triagem Territorial do EnvRisk Locus: protocolo, município, achados, fontes consultadas e mapa de localização" width="1100" height="1404" loading="lazy">
         <span class="stamp">Relatório em PDF</span>
-        <figcaption class="cap" style="margin-top:18px">Primeira página de um relatório real · exemplo em área pública (Parque Ibirapuera)</figcaption>
+        <figcaption class="cap" style="margin-top:18px">Primeira página de um relatório real · exemplo em área pública (Parque Ibirapuera) · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
       </figure>
     </div>
   </section>
@@ -390,6 +422,16 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
     </div>
   </section>
 
+  <section class="about">
+    <div class="wrap about-row">
+      <div>
+        <p class="kicker">Quem faz o Locus</p>
+        <p class="about-text">O Locus é desenvolvido pela EnvRisk. No site você conhece a empresa, os serviços e o trabalho com risco ambiental e territorial.</p>
+      </div>
+      <a class="site-link big" href="https://envrisk.com.br/">Conheça a EnvRisk em envrisk.com.br <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
   <section class="disclaimer">
     <div class="wrap">
       <p><strong>Importante.</strong> O Locus organiza evidências de bases públicas oficiais. A interpretação técnica e jurídica de cada caso continua com o profissional responsável.</p>
@@ -400,10 +442,29 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
 <footer>
   <div class="wrap">
     <img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113">
-    <p>R G Solutions Ltda (EnvRisk) · CNPJ 66.812.723/0001-01 · <a href="#privacidade" style="color:inherit">Privacidade</a> · envrisk.com.br</p>
+    <p>R G Solutions Ltda (EnvRisk) · CNPJ 66.812.723/0001-01 · <a href="#privacidade" style="color:inherit">Privacidade</a> · <a href="https://envrisk.com.br/" style="color:inherit">envrisk.com.br</a></p>
   </div>
 </footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
+  <span class="lb-tip">Arraste para navegar · toque para mudar o zoom</span>
+  <button class="lb-close" type="button" id="lb-close">Fechar ✕</button>
+  <div class="lb-scroll" id="lb-scroll"><img id="lb-img" alt=""></div>
+</dialog>
+<script>
+(function(){
+  const dlg=document.getElementById('lightbox'), img=document.getElementById('lb-img'), sc=document.getElementById('lb-scroll');
+  if(!dlg || typeof dlg.showModal!=='function') return;
+  function open(el){ img.src=el.currentSrc||el.src; img.alt=el.alt; img.classList.toggle('full', window.innerWidth<760); dlg.showModal(); requestAnimationFrame(()=>{ sc.scrollTo((sc.scrollWidth-sc.clientWidth)/2,0); }); }
+  document.querySelectorAll('.zoomable').forEach(el=>{
+    el.addEventListener('click',()=>open(el));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(el);} });
+  });
+  img.addEventListener('click',()=>img.classList.toggle('full'));
+  document.getElementById('lb-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target===sc) dlg.close(); });
+})();
+</script>
 <script>
 /* ===== Configuração =====
    No site próprio (envrisk.com.br), cole em ENDPOINT a URL do Google Apps Script
