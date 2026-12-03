@@ -203,6 +203,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
   .shots .app{max-width:860px}
 }
 </style>
+<script data-goatcounter="https://envrisk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -418,7 +419,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
         <div><h3>Para que usamos</h3><p>Para avisar sobre o lançamento e o teste gratuito do Locus e para entender quais áreas e usos têm mais interesse. A base legal é o seu consentimento (LGPD, art. 7º, I).</p></div>
         <div><h3>Onde ficam guardados</h3><p>Numa planilha privada da EnvRisk no Google Drive, com acesso restrito à equipe responsável e protegida por login. O envio do formulário é feito por conexão criptografada (HTTPS). O Google atua só como provedor de armazenamento.</p></div>
         <div><h3>Não compartilhamos</h3><p>Seus dados não são vendidos, alugados nem repassados a terceiros. Usamos apenas para os fins descritos aqui.</p></div>
-        <div><h3>Sem cookies de rastreamento</h3><p>Esta página não usa cookies, ferramentas de métricas nem pixels de anúncio, e as fontes são servidas pelo próprio site. A origem da campanha fica guardada só na aba do seu navegador até o envio. Como em qualquer site, o servidor de hospedagem pode registrar dados técnicos de acesso, como o IP, por segurança.</p></div>
+        <div><h3>Sem cookies de rastreamento</h3><p>Esta página não usa cookies nem pixels de anúncio, e as fontes são servidas pelo próprio site. Para contar visitas usamos o GoatCounter, que não usa cookies e não identifica você. A origem da campanha fica guardada só na aba do seu navegador até o envio. Como em qualquer site, o servidor de hospedagem pode registrar dados técnicos de acesso, como o IP, por segurança.</p></div>
         <div><h3>Seus direitos</h3><p>Você pode pedir acesso, correção ou exclusão dos seus dados, ou sair da lista, a qualquer momento, pelo e-mail <a href="mailto:privacidade@envrisk.com.br">privacidade@envrisk.com.br</a>. Os dados ficam guardados enquanto existir a lista de interesse do Locus e são apagados quando você pedir.</p></div>
       </div>
     </div>
@@ -547,6 +548,7 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbyRP1YdxtOcWE15VcZ7dCS
         saved = await saveToArtifactDb(record);
       }
       if (!saved) throw new Error('sem destino');
+      try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'locus-inscricao', title: 'Inscrição na lista do Locus', event: true }); } catch(e){}
       form.hidden = true;
       document.getElementById('done').hidden = false;
       document.getElementById('lista').scrollIntoView({block:'start'});
