@@ -59,7 +59,7 @@ img{display:block;max-width:100%;height:auto}
 @media (max-width:520px){.top .tag{display:none}}
 
 /* hero */
-.hero{padding-block:40px 32px}
+.hero{padding-block:24px 32px}
 .hero-grid{display:grid;gap:32px}
 .hero-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
 .hero h1 .accent{color:var(--orange)}
@@ -96,7 +96,7 @@ img{display:block;max-width:100%;height:auto}
 .shots{display:grid;gap:16px;margin-top:36px}
 .shots figure{margin:0;min-width:0}
 .shots .app img{border-radius:6px;border:1px solid var(--line)}
-.shots .sheet img{border-radius:6px;background:#fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.shots .sheet img{border-radius:4px}
 
 /* who */
 .who-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -137,6 +137,15 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;
 .done h3{color:var(--green)}
 .done p{color:var(--muted)}
 
+/* formulário curto no topo + barra fixa */
+.hero-form form{padding:18px;gap:14px}
+.hero-form .field label{font-size:.85rem}
+.hero-form .cta-note{margin-top:-4px}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(15,33,53,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:center;transform:translateY(110%);transition:transform .2s ease}
+.sticky-cta.show{transform:none}
+.sticky-cta .cta{padding:13px 18px}
+body{padding-bottom:84px}
+@media (min-width:760px){.sticky-cta{display:none}body{padding-bottom:0}.hero-form{max-width:560px}}
 /* relatorio */
 .report-grid{display:grid;gap:36px}
 .report-grid > *{min-width:0}
@@ -193,14 +202,12 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
   .split{grid-template-columns:1fr 1.35fr;align-items:center;gap:48px}
   .benefits{grid-template-columns:repeat(3,1fr)}
   .shots{gap:40px}
-  .shots .sheet{max-width:860px}
+  .shots .sheet{max-width:900px}
   .uses{grid-template-columns:repeat(2,1fr);column-gap:32px}
   .form-grid{grid-template-columns:.9fr 1.1fr;align-items:start;gap:56px}
   .row2{grid-template-columns:1fr 1fr}
   form{padding:28px}
   .cta{width:auto}
-  .hero-media{max-width:860px}
-  .shots .app{max-width:860px}
 }
 </style>
 <script data-goatcounter="https://envrisk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -209,9 +216,8 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
 
 
 <header class="wrap top">
-  <a href="https://envrisk.com.br/" class="brand" aria-label="Ir para o site da EnvRisk"><img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113"></a>
+  <span class="brand"><img src="img/envrisk-logo.png" alt="EnvRisk" width="350" height="113"></span>
   <div class="top-right">
-    <a class="site-link" href="https://envrisk.com.br/">Conheça a EnvRisk <span aria-hidden="true">↗</span></a>
     <span class="tag"><b>Locus</b> · pré-lançamento</span>
   </div>
 </header>
@@ -223,14 +229,50 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
         <hr class="rule">
         <p class="kicker">EnvRisk Locus · Inteligência territorial SP</p>
         <h1>Uma área. Sete plataformas. <span class="accent">Um só lugar.</span></h1>
-        <p class="lead">O Locus reúne as camadas públicas de um terreno em São Paulo e entrega <strong>mapas prontos, com fonte e data de consulta registradas</strong>, em poucos cliques.</p>
-        <a class="cta" href="#lista" id="cta-hero">Quero testar grátis no lançamento</a>
-        <p class="cta-note">Lista de interesse · sem compromisso · sem cartão</p>
+        <p class="lead">O Locus junta as camadas públicas de um terreno em São Paulo e entrega <strong>mapas prontos, com fonte e data registradas</strong>.</p>
+        <div class="hero-form" id="lista">
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" required maxlength="120" placeholder="Seu nome">
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="voce@empresa.com.br">
+          </div>
+          <div class="field">
+            <label for="f-prof">Sua área</label>
+            <select id="f-prof" name="profissao" required>
+              <option value="">Escolha</option>
+              <option>Consultoria ambiental</option>
+              <option>Engenharia</option>
+              <option>Arquitetura / urbanismo</option>
+              <option>Advocacia</option>
+              <option>Incorporação / imobiliário</option>
+              <option>Agro</option>
+              <option>Setor público</option>
+              <option>Outra</option>
+            </select>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="consent"><input type="checkbox" id="f-consent" name="consentimento" required><span>Autorizo a EnvRisk a me avisar sobre o Locus por e-mail. Posso sair quando quiser. <a href="#privacidade">Privacidade</a></span></label>
+          <button class="cta" type="submit" id="f-submit">Quero testar grátis no lançamento</button>
+          <p class="cta-note">Lista de interesse · sem compromisso · sem cartão</p>
+          <p class="status" id="f-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="done" id="done" hidden>
+          <p class="kicker">Inscrição recebida</p>
+          <h3>Você está na lista do Locus.</h3>
+          <p>Vamos avisar por e-mail quando o teste gratuito abrir. Se não achar nosso e-mail de boas-vindas, olhe a caixa de spam.</p>
+        </div>
+        </div>
       </div>
       <div class="hero-media"><div class="hm-frame">
-        <img class="zoomable" tabindex="0" role="button" src="img/locus-tela-app.webp?v=3" alt="Tela do EnvRisk Locus em um bairro de São Paulo: um ponto analisado mostra 9 camadas, entre elas faixa não edificável, rede de drenagem, zoneamento, bem tombado e áreas envoltórias do CONPRESP e do CONDEPHAAT" width="1360" height="745">
-        <span class="stamp">49 camadas · +5 milhões de feições</span></div>
-        <p class="cap">Tela do Locus · São Paulo, capital · imagem anonimizada · <span style="color:var(--orange)">toque para ampliar</span></p>
+        <img class="zoomable" tabindex="0" role="button" src="img/locus-tela-urbana.webp" alt="Tela do EnvRisk Locus no Parque Ibirapuera: um ponto analisado mostra 7 camadas, entre elas zoneamento, macroárea, bem tombado e áreas envoltórias do CONDEPHAAT e do IPHAN" width="1200" height="702">
+        <span class="stamp">1 ponto · 7 camadas · 1 consulta</span></div>
+        <p class="cap">Tela do Locus · Parque Ibirapuera, SP · <span style="color:var(--orange)">toque para ampliar</span></p>
       </div>
     </div>
   </section>
@@ -267,7 +309,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
         <div class="benefit">
           <p class="kicker">Num só lugar</p>
           <h3>As camadas da área numa consulta</h3>
-          <p>Marque o ponto ou a área e veja zoneamento, bens tombados, áreas envoltórias, vegetação, drenagem e restrições ambientais juntos.</p>
+          <p>Marque o ponto ou a área e veja APP, vegetação nativa, CAR, desmatamento, hidrografia e autos de infração juntos.</p>
         </div>
         <div class="benefit">
           <p class="kicker">Sem QGIS</p>
@@ -282,12 +324,12 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
       </div>
       <div class="shots">
         <figure class="app">
-          <img class="zoomable" tabindex="0" role="button" src="img/locus-tela-autos.webp?v=3" alt="Tela do Locus no Centro de São Paulo: bem tombado pelo CONPRESP e pelo CONDEPHAAT, áreas envoltórias, zoneamento e macroárea do Plano Diretor, 7 camadas e 12 feições" width="1640" height="755" loading="lazy">
-          <figcaption class="cap">Tela do Locus · Centro de SP · imagem anonimizada · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
+          <img class="zoomable" tabindex="0" role="button" src="img/locus-tela-autos.webp" alt="Tela do Locus listando autos de infração ambiental de 2022 a 2025, PRODES, CAR e hidrografia em uma área à beira de represa" width="1250" height="695" loading="lazy">
+          <figcaption class="cap">Tela do Locus · imagem anonimizada · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
         </figure>
         <figure class="sheet">
-          <img class="zoomable" tabindex="0" role="button" src="img/locus-relatorio-vegetacao.webp" alt="Trecho de um relatório real do Locus: mapa de Vegetação Significativa do GeoSampa (Lei Municipal 17.794/2022) no Parque Ibirapuera, com legenda, situação de cada feição e fonte oficial" width="886" height="620" loading="lazy">
-          <figcaption class="cap">Trecho de relatório real · Vegetação significativa · Ibirapuera, SP · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
+          <img class="zoomable" tabindex="0" role="button" src="img/locus-folha-mapa.webp" alt="Folha de mapa de restrições ambientais gerada pelo Locus, com legenda, escala gráfica, norte e SIRGAS 2000" width="1145" height="750" loading="lazy">
+          <figcaption class="cap">Folha de mapa · SIRGAS 2000 · <span style="color:var(--orange)">toque para ampliar</span></figcaption>
         </figure>
       </div>
     </div>
@@ -331,8 +373,8 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
     </div>
   </section>
 
-  <section class="signup" id="lista">
-    <div class="wrap form-grid">
+  <section class="signup" id="oferta">
+    <div class="wrap">
       <div class="offer">
         <hr class="rule">
         <p class="kicker">Lista de interesse</p>
@@ -343,67 +385,10 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
           <li>Prioridade para quem atua em São Paulo</li>
           <li>Sua área de uso ajuda a definir as primeiras camadas</li>
         </ul>
+        <a class="cta" href="#lista" data-go-form>Entrar na lista</a>
       </div>
 
       <div>
-        <form id="lead-form" novalidate>
-          <div class="field">
-            <label for="f-nome">Nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" required maxlength="120" placeholder="Seu nome">
-          </div>
-          <div class="field">
-            <label for="f-email">E-mail</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="voce@empresa.com.br">
-          </div>
-          <div class="field">
-            <label for="f-whats">WhatsApp <small>(opcional)</small></label>
-            <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 90000-0000">
-          </div>
-          <div class="row2">
-            <div class="field">
-              <label for="f-prof">Profissão ou área</label>
-              <select id="f-prof" name="profissao" required>
-                <option value="">Escolha</option>
-                <option>Consultoria ambiental</option>
-                <option>Engenharia</option>
-                <option>Arquitetura / urbanismo</option>
-                <option>Advocacia</option>
-                <option>Incorporação / imobiliário</option>
-                <option>Agro</option>
-                <option>Setor público</option>
-                <option>Outra</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-empresa">Empresa <small>(opcional)</small></label>
-              <input id="f-empresa" name="empresa" autocomplete="organization" maxlength="120" placeholder="Nome da empresa">
-            </div>
-          </div>
-          <fieldset class="field" id="f-uso-set">
-            <legend class="legend">Principal uso</legend>
-            <div class="chips">
-              <label class="chip-opt"><input type="radio" name="uso" value="Due diligence" id="u1"><span>Due diligence</span></label>
-              <label class="chip-opt"><input type="radio" name="uso" value="Licenciamento" id="u2"><span>Licenciamento</span></label>
-              <label class="chip-opt"><input type="radio" name="uso" value="Compra de terreno" id="u3"><span>Compra de terreno</span></label>
-              <label class="chip-opt"><input type="radio" name="uso" value="Orçamento de serviços" id="u4"><span>Orçamento de serviços</span></label>
-              <label class="chip-opt"><input type="radio" name="uso" value="Outro" id="u5"><span>Outro</span></label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="f-regiao">Região ou município de atuação</label>
-            <input id="f-regiao" name="regiao" required maxlength="120" placeholder="Ex.: Campinas, Vale do Paraíba, capital">
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off">
-          </div>
-          <label class="consent"><input type="checkbox" id="f-consent" name="consentimento" required><span>Autorizo a EnvRisk a usar estes dados para me avisar sobre o Locus. Posso sair da lista quando quiser. <a href="#privacidade">Como tratamos seus dados</a></span></label>
-          <button class="cta" type="submit" id="f-submit">Entrar na lista</button>
-          <p class="status" id="f-status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="done" id="done" hidden>
-          <p class="kicker">Inscrição recebida</p>
-          <h3>Você está na lista do Locus.</h3>
-          <p>Vamos avisar por e-mail quando o teste gratuito abrir. Até lá, a EnvRisk publica conteúdo sobre bases públicas no LinkedIn e no Instagram @locus.envrisk.</p>
         </div>
       </div>
     </div>
@@ -415,11 +400,11 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
       <h2 style="margin-top:12px">Como tratamos seus dados</h2>
       <div class="privacy-grid">
         <div><h3>Quem é o controlador</h3><p>R G SOLUTIONS LTDA (EnvRisk), CNPJ 66.812.723/0001-01, Rua Quinze de Novembro, 212, sala D 1, Centro, São Paulo/SP, CEP 01013-915. Contato geral: contato@envrisk.com.br.</p></div>
-        <div><h3>O que coletamos</h3><p>Só o que você preenche no formulário: nome, e-mail, WhatsApp (se informar), área, empresa (se informar), principal uso e região. Junto vai a origem da visita (o link de campanha que você usou, como Instagram ou LinkedIn) e a data do envio.</p></div>
+        <div><h3>O que coletamos</h3><p>Só o que você preenche no formulário: nome, e-mail e área. Junto vai a origem da visita (o link de campanha que você usou, como Instagram ou LinkedIn) e a data do envio.</p></div>
         <div><h3>Para que usamos</h3><p>Para avisar sobre o lançamento e o teste gratuito do Locus e para entender quais áreas e usos têm mais interesse. A base legal é o seu consentimento (LGPD, art. 7º, I).</p></div>
         <div><h3>Onde ficam guardados</h3><p>Numa planilha privada da EnvRisk no Google Drive, com acesso restrito à equipe responsável e protegida por login. O envio do formulário é feito por conexão criptografada (HTTPS). O Google atua só como provedor de armazenamento.</p></div>
         <div><h3>Não compartilhamos</h3><p>Seus dados não são vendidos, alugados nem repassados a terceiros. Usamos apenas para os fins descritos aqui.</p></div>
-        <div><h3>Sem cookies de rastreamento</h3><p>Esta página não usa cookies nem pixels de anúncio, e as fontes são servidas pelo próprio site. Para contar visitas usamos o GoatCounter, que não usa cookies e não identifica você. A origem da campanha fica guardada só na aba do seu navegador até o envio. Como em qualquer site, o servidor de hospedagem pode registrar dados técnicos de acesso, como o IP, por segurança.</p></div>
+        <div><h3>Sem cookies de rastreamento</h3><p>Esta página não usa cookies nem pixels de anúncio, e as fontes são servidas pelo próprio site. Para contar visitas usamos o GoatCounter, que não usa cookies e não identifica você. Para melhorar a página, ela também registra de forma anônima etapas da visita (por exemplo: abriu, viu o formulário, enviou), com um código aleatório que vale só para aquela visita, sem nome, e-mail ou IP. A origem da campanha fica guardada só na aba do seu navegador até o envio. Como em qualquer site, o servidor de hospedagem pode registrar dados técnicos de acesso, como o IP, por segurança.</p></div>
         <div><h3>Seus direitos</h3><p>Você pode pedir acesso, correção ou exclusão dos seus dados, ou sair da lista, a qualquer momento, pelo e-mail <a href="mailto:privacidade@envrisk.com.br">privacidade@envrisk.com.br</a>. Os dados ficam guardados enquanto existir a lista de interesse do Locus e são apagados quando você pedir.</p></div>
       </div>
     </div>
@@ -449,6 +434,8 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
   </div>
 </footer>
 
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true"><a class="cta" href="#lista" data-go-form tabindex="-1">Quero testar grátis no lançamento</a></div>
+
 <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
   <span class="lb-tip">Arraste para navegar · toque para mudar o zoom</span>
   <button class="lb-close" type="button" id="lb-close">Fechar ✕</button>
@@ -470,30 +457,69 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transf
 </script>
 <script>
 /* ===== Configuração =====
-   No site próprio (envrisk.com.br), cole em ENDPOINT a URL do Google Apps Script
-   (ver LEIA-ME.md). Vazio = guarda no banco do artifact (só pré-visualização). */
+   ENDPOINT = URL do Google Apps Script (lista de interesse + eventos). */
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyRP1YdxtOcWE15VcZ7dCSl_uiQla483bMtf_As8YhlNi4ZyZgPW4HOjFYGQvWAIdQvBw/exec";
 
 (function(){
   const form = document.getElementById('lead-form');
   const statusEl = document.getElementById('f-status');
   const submitBtn = document.getElementById('f-submit');
+  const t0 = Date.now();
 
-  // UTM + origem (lidos da URL no site próprio)
+  // UTM + origem (lidos da URL)
   const qs = new URLSearchParams(location.search);
   const track = {};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{ const v=qs.get(k); if(v) track[k]=v.slice(0,120); });
   try { const saved = JSON.parse(sessionStorage.getItem('locus_utm')||'{}'); for (const k in saved) if(!track[k]) track[k]=saved[k]; sessionStorage.setItem('locus_utm', JSON.stringify(track)); } catch(e){}
   const referrer = (document.referrer||'').slice(0,200);
 
-  // máscara simples de WhatsApp
-  const w = document.getElementById('f-whats');
-  w.addEventListener('input', ()=>{
-    let d = w.value.replace(/\D/g,'').slice(0,11);
-    if (d.length>6) w.value = '('+d.slice(0,2)+') '+d.slice(2, d.length-4)+'-'+d.slice(-4);
-    else if (d.length>2) w.value = '('+d.slice(0,2)+') '+d.slice(2);
-    else w.value = d;
-  });
+  /* ===== Eventos anônimos de navegação (aba "Eventos" da planilha) =====
+     Um código aleatório por visita; sem nome, e-mail ou IP. */
+  const visita = Math.random().toString(36).slice(2,10);
+  const ua = navigator.userAgent || '';
+  const navegador = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /LinkedInApp/i.test(ua) ? 'linkedin' : 'outro';
+  const enviados = {};
+  let maxScroll = 0;
+  function evento(nome, extra){
+    if (enviados[nome]) return; enviados[nome] = true;
+    if (!ENDPOINT || !ENDPOINT.startsWith('https://')) return;
+    const dados = Object.assign({ evento: nome, visita, tempo_s: Math.round((Date.now()-t0)/1000),
+      rolagem_pct: maxScroll, navegador, tela: innerWidth+'x'+innerHeight,
+      utm_source: track.utm_source||'', utm_medium: track.utm_medium||'', utm_campaign: track.utm_campaign||'', utm_content: track.utm_content||'' }, extra||{});
+    const body = new URLSearchParams(Object.entries(dados).map(([k,v])=>[k,String(v)]));
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return; } catch(e){}
+    try { fetch(ENDPOINT, { method:'POST', mode:'no-cors', keepalive:true, body }); } catch(e){}
+  }
+  evento('abriu');
+  setTimeout(()=>evento('ficou_10s'), 10000);
+  setTimeout(()=>evento('ficou_30s'), 30000);
+  addEventListener('scroll', ()=>{
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const pct = h>0 ? Math.min(100, Math.round(scrollY/h*100)) : 100;
+    if (pct>maxScroll) maxScroll = pct;
+    if (maxScroll>=50) evento('rolou_50');
+    if (maxScroll>=90) evento('rolou_90');
+  }, {passive:true});
+  document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='hidden') { delete enviados['saiu']; evento('saiu'); } });
+  document.querySelectorAll('.zoomable').forEach(el=>el.addEventListener('click', ()=>evento('ampliou_imagem')));
+  document.querySelectorAll('a[href^="https://envrisk.com.br"]').forEach(a=>a.addEventListener('click', ()=>evento('foi_para_site')));
+
+  // barra fixa "Quero testar" quando o formulário sai da tela
+  const sticky = document.getElementById('sticky-cta');
+  const formBox = document.getElementById('lista');
+  let formVisivel = true, enviado = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es=>{
+      es.forEach(e=>{ formVisivel = e.isIntersecting; if (formVisivel) evento('viu_formulario'); });
+      sticky.classList.toggle('show', !formVisivel && !enviado && scrollY > 200);
+    }, {threshold:0.25}).observe(formBox);
+  }
+  document.querySelectorAll('[data-go-form]').forEach(a=>a.addEventListener('click', ev=>{
+    ev.preventDefault(); evento('tocou_botao');
+    formBox.scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(()=>document.getElementById('f-nome').focus({preventScroll:true}), 450);
+  }));
+  form.addEventListener('focusin', ()=>evento('comecou_formulario'));
 
   function setErr(id, msg){
     const f = document.getElementById(id).closest('.field');
@@ -503,26 +529,16 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbyRP1YdxtOcWE15VcZ7dCS
   }
 
   function validate(d){
-    let ok = true, first = null;
-    const fail=(id,msg)=>{ setErr(id,msg); ok=false; if(!first) first=id; };
-    ['f-nome','f-email','f-whats','f-prof','f-regiao','u1'].forEach(id=>setErr(id,''));
-    if (d.nome.length<2) fail('f-nome','Escreva seu nome.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) fail('f-email','Confira o e-mail, ex.: voce@empresa.com.br.');
-    const wd = d.whatsapp.replace(/\D/g,''); if (wd && (wd.length<10)) fail('f-whats','Use DDD + número, ou deixe em branco.');
-    if (!d.profissao) fail('f-prof','Escolha sua área.');
-    if (!d.uso) fail('u1','Escolha o principal uso.');
-    if (d.regiao.length<2) fail('f-regiao','Diga onde você atua.');
-    if (!d.consentimento){ statusEl.textContent='Marque a autorização de contato para entrar na lista.'; ok=false; }
+    let ok = true, first = null; const erros = [];
+    const fail=(id,msg,nome)=>{ setErr(id,msg); ok=false; erros.push(nome); if(!first) first=id; };
+    ['f-nome','f-email','f-prof'].forEach(id=>setErr(id,''));
+    if (d.nome.length<2) fail('f-nome','Escreva seu nome.','nome');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) fail('f-email','Confira o e-mail, ex.: voce@empresa.com.br.','email');
+    if (!d.profissao) fail('f-prof','Escolha sua área.','area');
+    if (!d.consentimento){ statusEl.textContent='Marque a autorização de contato para entrar na lista.'; ok=false; erros.push('autorizacao'); }
     if (first) document.getElementById(first).focus();
+    if (!ok) { delete enviados['erro']; evento('erro', { detalhe: erros.join(',') }); }
     return ok;
-  }
-
-  async function saveToArtifactDb(data){
-    if (!window.claude || !window.claude.use) return false;
-    const db = await window.claude.use('db');
-    if (!db) return false;
-    await db.collection('inscricoes').add(data);
-    return true;
   }
 
   form.addEventListener('submit', async (ev)=>{
@@ -532,29 +548,24 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbyRP1YdxtOcWE15VcZ7dCS
     if (fd.get('site')) return; // robô
     const d = {
       nome: (fd.get('nome')||'').trim(), email: (fd.get('email')||'').trim().toLowerCase(),
-      whatsapp: (fd.get('whatsapp')||'').trim(), profissao: fd.get('profissao')||'',
-      empresa: (fd.get('empresa')||'').trim(), uso: fd.get('uso')||'',
-      regiao: (fd.get('regiao')||'').trim(), consentimento: !!fd.get('consentimento')
+      whatsapp: '', profissao: fd.get('profissao')||'', empresa: '', uso: '', regiao: '',
+      consentimento: !!fd.get('consentimento')
     };
     if (!validate(d)) return;
-    const record = Object.assign({}, d, track, { referrer, enviado_em: new Date().toISOString(), pagina: 'locus-lista' });
+    const record = Object.assign({}, d, track, { referrer, enviado_em: new Date().toISOString(), pagina: 'locus-lista-v2' });
     submitBtn.disabled = true; submitBtn.textContent = 'Enviando…';
     try {
-      let saved = false;
-      if (ENDPOINT && ENDPOINT.startsWith("https://")) {
-        await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: new URLSearchParams(Object.entries(record).map(([k,v])=>[k,String(v)])) });
-        saved = true;
-      } else {
-        saved = await saveToArtifactDb(record);
-      }
-      if (!saved) throw new Error('sem destino');
+      await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: new URLSearchParams(Object.entries(record).map(([k,v])=>[k,String(v)])) });
+      enviado = true; sticky.classList.remove('show');
+      evento('enviou');
       try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'locus-inscricao', title: 'Inscrição na lista do Locus', event: true }); } catch(e){}
       form.hidden = true;
       document.getElementById('done').hidden = false;
-      document.getElementById('lista').scrollIntoView({block:'start'});
+      formBox.scrollIntoView({block:'center'});
     } catch (e) {
       statusEl.textContent = 'Não conseguimos registrar agora. Tente de novo em instantes.';
-      submitBtn.disabled = false; submitBtn.textContent = 'Entrar na lista';
+      submitBtn.disabled = false; submitBtn.textContent = 'Quero testar grátis no lançamento';
+      evento('falhou_envio');
     }
   });
 })();
